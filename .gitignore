@@ -1,0 +1,17 @@
+.orca/
+node_modules/
+.DS_Store
+.idea/
+.vscode/
+.env
+.env.*
+!.env.example
+*.local
+*.log
+*.key
+*.pem
+*.p12
+*.pfx
+*.tsbuildinfo
+coverage/
+dist/

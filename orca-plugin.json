@@ -1,0 +1,117 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "id": "yandex-tracker",
+  "name": "Yandex Tracker",
+  "version": "0.1.0",
+  "description": "Задачи Яндекс Трекера в боковой панели Orca: поиск, описание, комментарии и запуск coding-агента.",
+  "engines": {
+    "orca": ">=1.4.259"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "yandex-tracker",
+        "title": "Yandex Tracker",
+        "icon": "blocks",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "settings": [
+      {
+        "key": "organizationId",
+        "title": "ID организации",
+        "description": "ID организации Яндекс 360 или Yandex Cloud.",
+        "type": "string",
+        "default": ""
+      },
+      {
+        "key": "organizationType",
+        "title": "Тип организации",
+        "type": "string",
+        "enum": [
+          "yandex360",
+          "cloud"
+        ],
+        "enumLabels": [
+          "Яндекс 360",
+          "Yandex Cloud / Identity Hub"
+        ],
+        "default": "yandex360"
+      },
+      {
+        "key": "defaultQuery",
+        "title": "Запрос по умолчанию",
+        "description": "Запрос на языке Яндекс Трекера.",
+        "type": "string",
+        "default": "Assignee: me() Resolution: empty() \"Sort by\": Updated DESC"
+      },
+      {
+        "key": "pageSize",
+        "title": "Задач на странице",
+        "type": "integer",
+        "default": 20,
+        "minimum": 1,
+        "maximum": 50
+      },
+      {
+        "key": "agent",
+        "title": "Агент для работы над задачей",
+        "description": "Идентификатор агента Orca, например claude, codex или kimi.",
+        "type": "string",
+        "default": "claude"
+      },
+      {
+        "key": "repositories",
+        "title": "Репозитории для выбора",
+        "description": "Имена локальных Git-проектов Orca, по одному на строку.",
+        "type": "string",
+        "multiline": true,
+        "default": ""
+      },
+      {
+        "key": "deployIssueType",
+        "title": "Тип релизной задачи",
+        "description": "Ключ или точное название типа задачи, связанной с версией релиза.",
+        "type": "string",
+        "default": "deployTask"
+      },
+      {
+        "key": "apiUrl",
+        "title": "Tracker API URL",
+        "type": "string",
+        "default": "https://api.tracker.yandex.net/v3"
+      },
+      {
+        "key": "webUrl",
+        "title": "Tracker Web URL",
+        "type": "string",
+        "default": "https://tracker.yandex.ru"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "settings:own"
+    },
+    {
+      "kind": "secrets:own"
+    },
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "agent:launch"
+    },
+    {
+      "kind": "workspace:write"
+    },
+    {
+      "kind": "workspace:create"
+    }
+  ]
+}
